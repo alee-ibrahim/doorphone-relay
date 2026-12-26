@@ -1,0 +1,36 @@
+{
+  "name": "doorphone-relay",
+  "version": "0.1.0",
+  "description": "One more monitor for your SIP door phone, in Node.js: ring events, live video in the browser, and stopping the other monitors.",
+  "keywords": ["doorphone", "intercom", "doorbell", "sip", "rtsp", "h264", "webcodecs", "websocket"],
+  "license": "MIT",
+  "author": "Ali Ibrahim (https://github.com/alee-ibrahim)",
+  "repository": { "type": "git", "url": "git+https://github.com/alee-ibrahim/doorphone-relay.git" },
+  "bugs": "https://github.com/alee-ibrahim/doorphone-relay/issues",
+  "homepage": "https://github.com/alee-ibrahim/doorphone-relay#readme",
+  "type": "module",
+  "packageManager": "pnpm@12.31.0",
+  "engines": { "node": ">=22.18" },
+  "exports": {
+    ".": "./dist/index.js",
+    "./browser": "./dist/browser.js",
+    "./testing": "./dist/testing/index.js"
+  },
+  "bin": { "doorphone-sim": "./dist/testing/cli.js" },
+  "files": ["dist", "CHANGELOG.md"],
+  "scripts": {
+    "build": "node -e \"fs.rmSync('dist',{recursive:true,force:true})\" && tsc -p tsconfig.build.json",
+    "check": "tsc -p tsconfig.json",
+    "lint": "oxlint --deny-warnings",
+    "test": "node --test --test-timeout=60000 test/h264.test.ts test/ring.test.ts test/picture.test.ts",
+    "test:browser": "node --test --test-timeout=60000 test/browser.test.ts",
+    "prepublishOnly": "pnpm lint && pnpm check && pnpm build && pnpm test && publint --strict"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.12",
+    "oxlint": "1.99.0",
+    "playwright-core": "1.66.1",
+    "publint": "0.3.25",
+    "typescript": "7.1.2"
+  }
+}

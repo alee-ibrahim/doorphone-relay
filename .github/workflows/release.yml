@@ -1,0 +1,30 @@
+name: Release
+
+# A tag like v0.1.0 makes a GitHub release with the package attached. Nothing is published to npm.
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: jdx/mise-action@v5
+      - name: The tag and package.json must agree
+        run: test "$GITHUB_REF_NAME" = "v$(node -p 'require("./package.json").version')"
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm lint && pnpm check && pnpm build && pnpm test && pnpm exec publint --strict
+      - run: pnpm pack
+      - name: Notes from the changelog
+        run: awk '/^## /{n++} n==1 && !/^## /' CHANGELOG.md > notes.md
+      - run: gh release create "$GITHUB_REF_NAME" ./*.tgz --title "$GITHUB_REF_NAME" --notes-file notes.md --verify-tag
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
