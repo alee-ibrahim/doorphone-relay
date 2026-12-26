@@ -19,12 +19,10 @@ door phone ──┤
 
 ## Install
 
-Node.js 22.18 or later. There is no release and no npm package yet, so build it and add the file to your project:
+Node.js 22.18 or later. It is not on npm yet:
 
 ```sh
-git clone https://github.com/alee-ibrahim/doorphone-relay && cd doorphone-relay
-pnpm install && pnpm build && pnpm pack
-cd ../your-project && pnpm add ../doorphone-relay/doorphone-relay-0.1.0.tgz
+pnpm add https://github.com/alee-ibrahim/doorphone-relay/releases/download/v0.1.0/doorphone-relay-0.1.0.tgz
 ```
 
 Then add the address of the computer it runs on to the list of monitors (contacts) your door phone calls. The door phone must call by IP address over SIP on UDP, without a SIP server.
